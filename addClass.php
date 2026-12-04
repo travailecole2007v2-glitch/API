@@ -1,13 +1,5 @@
 <?php
-$pdo = new PDO(
-    'mysql:host=localhost;dbname=gestion_ecole;charset=utf8',
-    'root',
-    '',
-    [
-        PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
-        PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC
-    ]
-);
+require_once __DIR__ . '/functions.php';
 
 $error = '';
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -16,9 +8,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if ($nom === '') {
         $error = "Le nom de la classe est obligatoire.";
     } else {
-        // TODO : insérer la classe
-        $stmt = $pdo->prepare("INSERT INTO classes (nom) VALUES (?)");
-        $stmt->execute([$nom]);
+        addClass($nom);
         header('Location: index.php');
         exit;
     }

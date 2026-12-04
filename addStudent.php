@@ -1,16 +1,7 @@
 <?php
-$pdo = new PDO(
-    'mysql:host=localhost;dbname=gestion_ecole;charset=utf8',
-    'root',
-    '',
-    [
-        PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
-        PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC
-    ]
-);
+require_once __DIR__ . '/functions.php';
 
-// TODO 1 : récupérer toutes les classes pour le menu déroulant
-$classes = $pdo->query("SELECT * FROM classes ORDER BY nom")->fetchAll();
+$classes = getClasses();
 $defaultClasse = (int)($_GET['classe'] ?? 0);
 
 $error = '';
@@ -23,11 +14,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if ($nom === '' || $prenom === '' || $date === '' || $classe <= 0) {
         $error = "Tous les champs sont obligatoires.";
     } else {
-        // TODO 2 : insérer l'élève dans la table eleves
-        $stmt = $pdo->prepare(
-            "INSERT INTO eleves (nom, prenom, date_naissance, classe_id) VALUES (?, ?, ?, ?)"
-        );
-        $stmt->execute([$nom, $prenom, $date, $classe]);
+        addStudent($nom, $prenom, $date, $classe);
         header('Location: getClass.php?id=' . $classe);
         exit;
     }

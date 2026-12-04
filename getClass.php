@@ -1,23 +1,8 @@
 <?php
-$pdo = new PDO(
-    'mysql:host=localhost;dbname=gestion_ecole;charset=utf8',
-    'root',
-    '',
-    [
-        PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
-        PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC
-    ]
-);
+require_once __DIR__ . '/functions.php';
 
 $classId = (int)($_GET['id'] ?? 0);
-
-// TODO 1 : récupérer la classe par son id
-$classe = null;
-if ($classId > 0) {
-    $stmt = $pdo->prepare("SELECT * FROM classes WHERE id = ?");
-    $stmt->execute([$classId]);
-    $classe = $stmt->fetch() ?: null;
-}
+$classe = ($classId > 0) ? getClassById($classId) : null;
 
 if (!$classe) {
     http_response_code(404);
@@ -25,10 +10,7 @@ if (!$classe) {
     exit;
 }
 
-// TODO 2 : récupérer les élèves de la classe (champ = classe_id)
-$stmt = $pdo->prepare("SELECT * FROM eleves WHERE classe_id = ? ORDER BY nom, prenom");
-$stmt->execute([$classId]);
-$students = $stmt->fetchAll();
+$students = getStudentsByClassId($classId);
 ?>
 <!doctype html>
 <html lang="fr">
